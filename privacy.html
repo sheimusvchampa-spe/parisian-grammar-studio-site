@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Cómo Parisian Grammar Studio utiliza y protege los datos y el acceso opcional a Google Drive.">
+<title>Política de privacidad | Parisian Grammar Studio</title>
+<style>*{box-sizing:border-box}html{color-scheme:light}body{margin:0;background:#f8f7f3;color:#26342f;font-family:system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.65}a{color:#285e51;text-underline-offset:.2em}a:focus-visible{outline:3px solid #b07b35;outline-offset:4px}header,main,footer{max-width:960px;margin:auto;padding:0 28px}header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-top:28px;padding-bottom:24px;border-bottom:1px solid #d9dfd7}.brand{font-weight:700;letter-spacing:-.025em;color:#26342f;text-decoration:none}.brand span{font-weight:400;color:#5d6e63}nav{display:flex;flex-wrap:wrap;gap:22px;align-items:center;font-size:.92rem}nav a[aria-current=page]{font-weight:700}main{padding-top:54px;padding-bottom:54px}h1,h2{font-family:Georgia,serif;line-height:1.15;font-weight:500;letter-spacing:-.025em}h1{font-size:clamp(2.5rem,6vw,4rem);margin:0 0 20px}h2{font-size:1.7rem;margin:0 0 12px}p{margin:0 0 15px}.lead{font-size:1.18rem;max-width:660px;color:#52635a}.intro{margin-bottom:44px}.eyebrow{color:#55776a;font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;font-weight:700;margin-bottom:12px}.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:36px}.card{background:#fff;border:1px solid #dfe4dc;border-radius:12px;padding:22px}.card h2{font-size:1.35rem}.card p{font-size:.94rem;color:#52635a;margin-bottom:0}.panel{padding:26px;background:#e8eee7;border-radius:12px;margin-top:30px}.panel h2{font-size:1.55rem}.primary{display:inline-block;background:#315b4f;color:#fff;padding:10px 18px;border-radius:7px;text-decoration:none;font-weight:600}.policy{max-width:780px}.policy section{border-top:1px solid #d9dfd7;padding:25px 0 10px}.policy h1{font-size:clamp(2.3rem,5vw,3.3rem)}.policy h2{font-size:1.55rem}ul{padding-left:1.3rem}li{margin:.45rem 0}code{font-size:.87em;overflow-wrap:anywhere}footer{padding-top:20px;padding-bottom:25px;border-top:1px solid #d9dfd7;color:#52635a;font-size:.88rem;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}@media(max-width:680px){header{align-items:flex-start;flex-direction:column;gap:8px}main{padding-top:35px}.cards{grid-template-columns:1fr}header,main,footer{padding-left:20px;padding-right:20px}}</style>
+</head>
+<body>
+<header>
+<a class="brand" href="./index.html">Parisian <span>/ Grammar Studio</span></a>
+<nav aria-label="Navegación principal"><a href="./index.html" >Inicio</a><a href="./privacy.html" aria-current="page">Privacidad</a></nav>
+</header>
+<main class="policy">
+<div class="intro">
+<p class="eyebrow">Transparencia y control</p>
+<h1>Política de privacidad</h1>
+<p class="lead">Esta política describe el tratamiento de datos de Parisian Grammar Studio, un proyecto personal de aprendizaje de idiomas.</p>
+<p>Última actualización: <time datetime="2026-12-29">29 de diciembre de 2026</time>.</p>
+</div>
+<section><h2>1. Alcance</h2><p>Grammar Studio funciona como parte de una aplicación Windows instalada localmente. Esta política cubre el módulo gramatical, sus herramientas editoriales, su conexión opcional con Google Drive y este sitio informativo. No es un servicio de almacenamiento general ni un producto de Google.</p></section>
+<section><h2>2. Datos utilizados y finalidad</h2>
+<ul><li><strong>Contenido pedagógico:</strong> bloques JSON, ejemplos, propuestas, revisiones y estados de aprobación. Se utilizan para presentar, validar y actualizar lecciones.</li>
+<li><strong>Progreso:</strong> las fases completadas y sus registros se conservan en la base de datos SQLite local. No se exportan a Drive mediante esta integración.</li>
+<li><strong>Conexiones:</strong> identificadores y credenciales de autorización necesarios para acceder a los servicios opcionales. Se utilizan exclusivamente para establecer y mantener las conexiones elegidas.</li></ul>
+<p>La aplicación no solicita Gmail, contactos, calendarios ni acceso general al contenido de Google Drive para estas funciones.</p></section>
+<section><h2>3. Acceso a Google Drive</h2>
+<p>Solo si el usuario autoriza la integración, el programa local solicita OAuth 2.0 con el alcance <code>https://www.googleapis.com/auth/drive.file</code>. Google limita este permiso a archivos creados por la aplicación o a los que se le haya concedido acceso; Grammar Studio aplica restricciones adicionales.</p>
+<p>El programa crea un repositorio dedicado únicamente con confirmación del usuario. Accede a los metadatos de esa carpeta y de sus revisiones (identificadores, nombres, tamaño, versión, huella SHA-256 y propiedades de control), y al contenido JSON necesario para guardar, verificar o recuperar revisiones. Solo opera en el repositorio identificado y verifica que sea propio, privado y no compartido.</p>
+<p>La exportación requiere confirmación explícita y crea una nueva revisión de contenido aprobado, sin reemplazar versiones anteriores. La importación de una revisión nueva genera una propuesta local que debe ser aprobada. No se sincronizan en segundo plano otras carpetas, credenciales, progreso ni evaluaciones. La aplicación no elimina archivos remotos ni modifica sus permisos mediante esta integración.</p></section>
+<section><h2>4. Almacenamiento y seguridad</h2>
+<p>Los datos pedagógicos operativos se conservan en archivos JSON locales. El progreso reside en SQLite. Los datos de autorización persistentes, incluidos los tokens de renovación y la configuración OAuth, se protegen mediante Windows DPAPI bajo la cuenta del usuario; los tokens de acceso se emplean en memoria durante las operaciones. Las comunicaciones con Google usan HTTPS. La API editorial local requiere autenticación y escucha solo en la interfaz de bucle local.</p>
+<p>La protección local no impide que procesos autorizados de la misma cuenta de Windows puedan acceder a los datos. El usuario debe mantener su dispositivo y sus credenciales seguros.</p></section>
+<section><h2>5. Servicios externos y uso limitado</h2>
+<p>Google procesa los datos necesarios para la autorización y las operaciones de Drive. Las conexiones opcionales mediante MCP permiten que clientes de IA elegidos por el usuario, como ChatGPT o Claude, consulten contenido editorial local y registren propuestas. No obtienen tokens de Google, acceso directo a Drive ni acceso al progreso a través de las herramientas editoriales. Si el usuario consulta contenido aprobado que previamente importó de Drive, ese contenido puede formar parte de la respuesta editorial enviada al cliente seleccionado. El tratamiento por dichos clientes se rige también por sus respectivas condiciones y configuraciones; no se debe enviar información personal o confidencial innecesaria.</p>
+<p>Grammar Studio no vende datos de usuarios, no los utiliza para publicidad ni los emplea para entrenar modelos de IA. El uso de los datos obtenidos mediante las API de Google se limita a las funciones solicitadas por el usuario. Cualquier transferencia de esos datos debe limitarse a lo necesario para una función solicitada y autorizada, conforme a las restricciones aplicables de Google.</p>
+<p>El uso de información recibida de las API de Google se adherirá a la <a href="https://developers.google.com/terms/api-services-user-data-policy">Política de datos de usuario de los servicios de API de Google</a>, incluidos sus requisitos de uso limitado (Limited Use).</p></section>
+<section><h2>6. Conservación, revocación y eliminación</h2>
+<p>Las revisiones y los registros locales se conservan mientras el usuario decida mantenerlos, incluidos los respaldos que haya creado. Los archivos exportados permanecen en su cuenta de Drive hasta que los elimine allí. No hay un plazo automático de borrado para el historial editorial.</p>
+<p>El usuario puede revocar el acceso desde <a href="https://myaccount.google.com/connections">las conexiones de su cuenta de Google</a>, detener las conexiones MCP y eliminar los datos de autorización locales. Revocar un permiso no borra los archivos existentes. Para eliminar información, puede borrar las revisiones de la carpeta dedicada directamente en Drive y eliminar las copias locales o respaldos correspondientes. Se recomienda cerrar la aplicación y detener los servicios antes de retirar sus archivos locales, para evitar pérdida accidental de progreso u otros datos.</p></section>
+<section><h2>7. Sitio informativo y contacto</h2>
+<p>Estas páginas estáticas no contienen formularios, cookies propias, herramientas de seguimiento ni código de análisis. El alojamiento en GitHub Pages puede procesar información técnica de acceso conforme a la <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">política de privacidad de GitHub</a>.</p>
+<p>Para consultas sobre privacidad, utiliza el <a href="https://github.com/sheimusvchampa-spe/parisian-grammar-studio-site">repositorio público de estas páginas</a> o el correo de asistencia indicado en la pantalla de autorización de Google. No publiques tokens, archivos privados ni datos personales en el repositorio.</p></section>
+<section><h2>8. Cambios en la política</h2><p>Esta página se actualizará si cambia el tratamiento de los datos o se incorporan nuevos servicios. No describe funcionalidades futuras que aún no se han implementado.</p></section>
+</main>
+<footer><span>Parisian Grammar Studio · Proyecto personal independiente</span><a href="./privacy.html">Política de privacidad</a></footer>
+</body>
+</html>
